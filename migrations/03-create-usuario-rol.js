@@ -1,14 +1,9 @@
 module.exports = {
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('usuario_roles', {
-      id: {
-        type: Sequelize.INTEGER,
-        primaryKey: true,
-        autoIncrement: true,
-        allowNull: false
-      },
       usuario_id: {
         type: Sequelize.INTEGER,
+        primaryKey: true,
         allowNull: false,
         references: {
           model: 'usuarios',
@@ -19,6 +14,7 @@ module.exports = {
       },
       rol_id: {
         type: Sequelize.INTEGER,
+        primaryKey: true,
         allowNull: false,
         references: {
           model: 'roles',
@@ -39,17 +35,9 @@ module.exports = {
       }
     });
 
-    // Crear índice único compuesto para evitar duplicados
-    await queryInterface.addIndex('usuario_roles', ['usuario_id', 'rol_id'], {
-      name: 'usuario_roles_unique_idx',
-      unique: true
-    });
-
-    // Índices individuales para mejorar rendimiento
     await queryInterface.addIndex('usuario_roles', ['usuario_id'], {
       name: 'usuario_roles_usuario_id_idx'
     });
-
     await queryInterface.addIndex('usuario_roles', ['rol_id'], {
       name: 'usuario_roles_rol_id_idx'
     });

@@ -2,15 +2,10 @@ const { DataTypes } = require('sequelize');
 
 module.exports = (sequelize) => {
   const UsuarioRol = sequelize.define('UsuarioRol', {
-    id: {
-      type: DataTypes.INTEGER,
-      primaryKey: true,
-      autoIncrement: true,
-      allowNull: false
-    },
     usuario_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
+      primaryKey: true,
       references: {
         model: 'usuarios',
         key: 'id'
@@ -21,6 +16,7 @@ module.exports = (sequelize) => {
     rol_id: {
       type: DataTypes.INTEGER,
       allowNull: false,
+      primaryKey: true,
       references: {
         model: 'roles',
         key: 'id'

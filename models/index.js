@@ -1,21 +1,19 @@
 const { Sequelize } = require('sequelize');
-const config = require('../config/database');
-
 const env = process.env.NODE_ENV || 'development';
-const dbConfig = config[env];
+const config = require('../config/config.json')[env]; // Cambia a config.json
 
 // Crear instancia de Sequelize
 const sequelize = new Sequelize(
-  dbConfig.database,
-  dbConfig.username,
-  dbConfig.password,
+  config.database,
+  config.username,
+  config.password,
   {
-    host: dbConfig.host,
-    port: dbConfig.port,
-    dialect: dbConfig.dialect,
-    logging: dbConfig.logging,
-    pool: dbConfig.pool,
-    define: dbConfig.define
+    host: config.host,
+    port: config.port,
+    dialect: config.dialect,
+    logging: config.logging,
+    pool: config.pool,
+    define: config.define
   }
 );
 
@@ -25,8 +23,6 @@ const Usuario = require('./usuario')(sequelize);
 const UsuarioRol = require('./usuarioRol')(sequelize);
 
 // Definir asociaciones
-
-// Relación Uno a Muchos: Un Rol tiene muchos Usuarios
 Rol.hasMany(Usuario, {
   foreignKey: 'rol_id',
   as: 'usuarios'
@@ -37,7 +33,6 @@ Usuario.belongsTo(Rol, {
   as: 'rolPrincipal'
 });
 
-// Relación Muchos a Muchos: Usuarios pueden tener múltiples Roles
 Usuario.belongsToMany(Rol, {
   through: UsuarioRol,
   foreignKey: 'usuario_id',
